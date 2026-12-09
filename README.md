@@ -1,13 +1,20 @@
 # Hoja de Vida Web — Yahir Felipe Ruiz Rios
 
-Proyecto web estático de **Hoja de Vida (CV)** desarrollado para la materia **Diseño Web 1** (UPDS), implementado exclusivamente con **HTML5 semántico y CSS3 puro**, sin frameworks ni paso de compilación, listo para ejecutarse en XAMPP o publicarse en **GitHub Pages**.
+Proyecto web estático de **Hoja de Vida (CV)** desarrollado para la materia **Diseño Web 1** (UPDS), implementado con **HTML5 semántico, CSS3 puro y JavaScript vanilla**, sin frameworks ni paso de compilación, listo para ejecutarse en XAMPP o publicarse en **GitHub Pages**.
+
+## Funcionalidades implementadas
+
+- **Diseño responsive e imprimible**: maquetación adaptable con Flexbox, CSS Grid y hoja de estilos `@media print` para exportar a PDF.
+- **Modo oscuro y claro (`#btn-tema`)**: alternancia dinámica con JavaScript aplicando la clase `.modo-oscuro` al documento y recordando la preferencia del usuario.
+- **Formulario de contacto con validación (`#form-contacto`)**: validación en cliente con JavaScript para nombre obligatorio, formato básico de correo (`@`) y longitud mínima del mensaje (10 caracteres), con mensajes de error y confirmación.
 
 ## Estructura del proyecto
 
 ```text
 hoja-vida/
-├── index.html          # Estructura HTML5 semántica del CV
-├── estilos.css         # Estilos CSS3 con variables, Flexbox, Grid, responsive y @media print
+├── index.html          # Estructura HTML5 semántica del CV y formulario de contacto
+├── estilos.css         # Estilos CSS3 con variables, Flexbox, Grid, responsive, @media print y modo oscuro
+├── script.js           # JavaScript vanilla: cambio de tema (oscuro/claro) y validación de formulario
 ├── README.md           # Documentación básica del proyecto
 └── img/
     └── foto-perfil.jpg # Fotografía de perfil del CV

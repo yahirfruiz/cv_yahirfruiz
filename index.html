@@ -20,7 +20,13 @@
         height="144">
 
       <div class="encabezado-datos">
-        <h1>Yahir Felipe Ruiz Rios</h1>
+        <div class="encabezado-titulo-fila">
+          <h1>Yahir Felipe Ruiz Rios</h1>
+          <!-- en el header -->
+          <button type="button" id="btn-tema" class="btn-tema" aria-pressed="false">
+            🌙 Cambiar Tema
+          </button>
+        </div>
         <p class="titulo-profesional">
           Estudiante de Ingeniería en Sistemas | Desarrollo de Software
         </p>
@@ -47,6 +53,7 @@
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#idiomas">Idiomas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
 
@@ -237,6 +244,36 @@
       </ul>
     </section>
 
+    <!-- Sección 6: Formulario de Contacto -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p class="contacto-intro">
+        ¿Tienes una propuesta, consulta académica o proyecto en mente? Completa el formulario y te responderé a la brevedad.
+      </p>
+
+      <form id="form-contacto" class="formulario-contacto" novalidate>
+        <div class="campo-formulario">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="Tu correo" autocomplete="email" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje (mínimo 10 caracteres)" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">Enviar</button>
+
+        <p id="mensaje-error" role="alert" aria-live="polite"></p>
+        <p id="mensaje-exito" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
   </main>
 
   <!-- ================= PIE DE PÁGINA ================= -->
@@ -251,5 +288,6 @@
     </p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>

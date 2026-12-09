@@ -70,6 +70,7 @@ body {
   color: var(--color-texto);
   background-color: var(--color-fondo);
   padding: 28px 16px 40px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -137,12 +138,50 @@ main,
   min-width: 0;
 }
 
+.encabezado-titulo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 8px;
+}
+
 .encabezado h1 {
   font-size: clamp(1.65rem, 3.2vw, 2.2rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fuente-principal);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-blanco);
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radio-pildora);
+  padding: 7px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+.btn-tema:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-primario-oscuro);
+  border-color: var(--color-blanco);
+  transform: translateY(-1px);
+}
+
+.btn-tema:focus-visible {
+  outline: 3px solid var(--color-celeste-brillante);
+  outline-offset: 2px;
 }
 
 .titulo-profesional {
@@ -538,7 +577,127 @@ main > section h2::after {
 }
 
 /* --------------------------------------------------------------------------
-   11. PIE DE PÁGINA (<footer>)
+   11. FORMULARIO DE CONTACTO (#contacto)
+   -------------------------------------------------------------------------- */
+.contacto-intro {
+  font-size: 0.95rem;
+  color: var(--color-texto-secundario);
+  margin-bottom: 18px;
+}
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-formulario:nth-of-type(3),
+.btn-enviar,
+#mensaje-error,
+#mensaje-exito {
+  grid-column: 1 / -1;
+}
+
+.campo-formulario label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  width: 100%;
+  font-family: var(--fuente-principal);
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background-color: var(--color-superficie-tarjeta);
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  padding: 10px 14px;
+  transition: border-color var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+.formulario-contacto textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.formulario-contacto input::placeholder,
+.formulario-contacto textarea::placeholder {
+  color: var(--color-texto-secundario);
+  opacity: 0.78;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+  background-color: var(--color-superficie);
+}
+
+.btn-enviar {
+  justify-self: start;
+  font-family: var(--fuente-principal);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-blanco);
+  background: linear-gradient(135deg, var(--color-primario-grad-inicio) 0%, var(--color-primario) 100%);
+  border: none;
+  border-radius: var(--radio-chico);
+  padding: 11px 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 119, 189, 0.22);
+  transition: transform var(--transicion), box-shadow var(--transicion), filter var(--transicion);
+}
+
+.btn-enviar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(2, 119, 189, 0.3);
+  filter: brightness(1.06);
+}
+
+.btn-enviar:focus-visible {
+  outline: 3px solid var(--color-celeste-brillante);
+  outline-offset: 2px;
+}
+
+#mensaje-error,
+#mensaje-exito {
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: var(--radio-chico);
+}
+
+#mensaje-error:empty,
+#mensaje-exito:empty {
+  display: none;
+}
+
+#mensaje-error:not(:empty) {
+  padding: 10px 14px;
+  color: #991b1b;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+}
+
+#mensaje-exito:not(:empty) {
+  padding: 10px 14px;
+  color: #166534;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid #16a34a;
+}
+
+/* --------------------------------------------------------------------------
+   12. PIE DE PÁGINA (<footer>)
    -------------------------------------------------------------------------- */
 .pie-pagina {
   background: linear-gradient(135deg, var(--color-primario-grad-inicio) 0%, var(--color-primario) 100%);
@@ -578,7 +737,7 @@ main > section h2::after {
 }
 
 /* --------------------------------------------------------------------------
-   12. DISEÑO RESPONSIVE (TABLET Y MÓVIL)
+   13. DISEÑO RESPONSIVE (TABLET Y MÓVIL)
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   body {
@@ -593,6 +752,10 @@ main > section h2::after {
     flex-direction: column;
     text-align: center;
     gap: 18px;
+  }
+
+  .encabezado-titulo-fila {
+    justify-content: center;
   }
 
   .contacto {
@@ -614,6 +777,14 @@ main > section h2::after {
 
   .grid-proyectos {
     grid-template-columns: 1fr;
+  }
+
+  .formulario-contacto {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-enviar {
+    width: 100%;
   }
 }
 
@@ -640,7 +811,7 @@ main > section h2::after {
 }
 
 /* --------------------------------------------------------------------------
-   13. ACCESIBILIDAD — PREFERENCIA DE MOVIMIENTO REDUCIDO
+   14. ACCESIBILIDAD — PREFERENCIA DE MOVIMIENTO REDUCIDO
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -655,7 +826,7 @@ main > section h2::after {
 }
 
 /* --------------------------------------------------------------------------
-   14. IMPRESIÓN Y EXPORTACIÓN A PDF (@media print)
+   15. IMPRESIÓN Y EXPORTACIÓN A PDF (@media print)
    Produce una hoja limpia y compacta, sin sombras ni barra de navegación.
    -------------------------------------------------------------------------- */
 @page {
@@ -671,7 +842,9 @@ main > section h2::after {
     line-height: 1.45;
   }
 
-  .navegacion {
+  .navegacion,
+  .btn-tema,
+  #contacto {
     display: none;
   }
 
@@ -744,4 +917,90 @@ main > section h2::after {
     padding: 0;
     text-decoration: underline;
   }
+}
+
+/* --------------------------------------------------------------------------
+   16. MODO OSCURO (.modo-oscuro) — PRÁCTICA 1 (al final de estilos.css)
+   -------------------------------------------------------------------------- */
+.modo-oscuro {
+  background-color: #1a1a2e;
+  color: #eaeaea;
+  --color-fondo: #1a1a2e;
+  --color-superficie: #16213e;
+  --color-superficie-tarjeta: #1d2b4f;
+  --color-celeste-suave: #1f3059;
+  --color-celeste-chip: #253b6e;
+  --color-texto: #eaeaea;
+  --color-texto-secundario: #b8c7e0;
+  --color-primario: #60c5ff;
+  --color-primario-oscuro: #93d9ff;
+  --color-celeste-brillante: #38bdf8;
+  --color-borde: #2b3f6b;
+  --color-borde-fuerte: #4f6fad;
+  --sombra-tarjeta: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --sombra-hover: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+
+.modo-oscuro section {
+  background-color: #16213e;
+  border-color: var(--color-borde);
+}
+
+.modo-oscuro header {
+  background: linear-gradient(135deg, #0f3460, #533483);
+  border-bottom-color: #818cf8;
+}
+
+.modo-oscuro .pie-pagina {
+  background: linear-gradient(135deg, #0f3460, #533483);
+  border-top-color: #818cf8;
+}
+
+.modo-oscuro .contacto a:hover,
+.modo-oscuro .pie-pagina a:hover,
+.modo-oscuro .btn-tema:hover {
+  color: #0f3460;
+  background-color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+.modo-oscuro .enlace-proyecto:hover {
+  color: #0f172a;
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.modo-oscuro .formulario-contacto input,
+.modo-oscuro .formulario-contacto textarea {
+  background-color: #121c36;
+  color: #eaeaea;
+  border-color: var(--color-borde);
+}
+
+.modo-oscuro .formulario-contacto input:focus,
+.modo-oscuro .formulario-contacto textarea:focus {
+  background-color: #16213e;
+  border-color: #60c5ff;
+  box-shadow: 0 0 0 3px rgba(96, 197, 255, 0.25);
+}
+
+.modo-oscuro .btn-enviar {
+  background: linear-gradient(135deg, #0f3460, #533483);
+  border: 1px solid #6b52a8;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+.modo-oscuro #mensaje-error:not(:empty) {
+  color: #fecaca;
+  background-color: rgba(153, 27, 27, 0.28);
+  border-color: #991b1b;
+  border-left-color: #f87171;
+}
+
+.modo-oscuro #mensaje-exito:not(:empty) {
+  color: #bbf7d0;
+  background-color: rgba(22, 101, 52, 0.28);
+  border-color: #166534;
+  border-left-color: #4ade80;
 }
