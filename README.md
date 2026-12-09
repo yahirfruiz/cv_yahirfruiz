@@ -6,7 +6,6 @@ Proyecto web estático de **Hoja de Vida (CV)** desarrollado para la materia **D
 
 - **Diseño responsive e imprimible**: maquetación adaptable con Flexbox, CSS Grid y hoja de estilos `@media print` para exportar a PDF.
 - **Modo oscuro y claro (`#btn-tema`)**: alternancia dinámica con JavaScript aplicando la clase `.modo-oscuro` al documento y recordando la preferencia del usuario.
-- **Calculadora de promedio (`calculadora/index.html`)**: aplicación interactiva independiente enlazada desde **Proyectos Destacados**, con cálculo de promedio de 3 notas, evaluación de aprobación (`>= 51`) y sincronización de tema claro/oscuro.
 - **Formulario de contacto con validación (`#form-contacto`)**: validación en cliente con JavaScript para nombre obligatorio, formato básico de correo (`@`) y longitud mínima del mensaje (10 caracteres), con mensajes de error y confirmación.
 
 ## Estructura del proyecto
@@ -17,9 +16,6 @@ hoja-vida/
 ├── estilos.css         # Estilos CSS3 con variables, Flexbox, Grid, responsive, @media print y modo oscuro
 ├── script.js           # JavaScript vanilla: cambio de tema (oscuro/claro) y validación de formulario
 ├── README.md           # Documentación básica del proyecto
-├── calculadora/
-│   ├── index.html      # Práctica 2: Calculadora de Promedio
-│   └── calculadora.js  # Lógica JS de cálculo de promedio y sincronización de tema
 └── img/
     └── foto-perfil.jpg # Fotografía de perfil del CV
 ```
@@ -43,4 +39,4 @@ Si deseas actualizar tu fotografía más adelante, reemplaza el archivo `img/fot
 1. Sube los archivos al repositorio público [`cv_yahirfruiz`](https://github.com/yahirfruiz/cv_yahirfruiz).
 2. Entra a **Settings → Pages** en el repositorio.
 3. En **Build and deployment → Source**, elige **Deploy from a branch**, selecciona la rama `main` y la carpeta `/ (root)`, y guarda los cambios.
-4. En unos minutos el CV quedará publicado en `https://yahirfruiz.github.io/cv_yahirfruiz/` y la Calculadora de Promedio en `https://yahirfruiz.github.io/cv_yahirfruiz/calculadora/`.
+4. En unos minutos el CV quedará publicado en `https://yahirfruiz.github.io/cv_yahirfruiz/`.
