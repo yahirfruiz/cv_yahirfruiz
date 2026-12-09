@@ -1,0 +1,35 @@
+# Hoja de Vida Web — Yahir Felipe Ruiz Rios
+
+Proyecto web estático de **Hoja de Vida (CV)** desarrollado para la materia **Diseño Web 1** (UPDS), implementado exclusivamente con **HTML5 semántico y CSS3 puro**, sin frameworks ni paso de compilación, listo para ejecutarse en XAMPP o publicarse en **GitHub Pages**.
+
+## Estructura del proyecto
+
+```text
+hoja-vida/
+├── index.html          # Estructura HTML5 semántica del CV
+├── estilos.css         # Estilos CSS3 con variables, Flexbox, Grid, responsive y @media print
+├── README.md           # Documentación básica del proyecto
+└── img/
+    └── foto-perfil.jpg # Fotografía de perfil del CV
+```
+
+## Cómo cambiar la foto de perfil
+
+Si deseas actualizar tu fotografía más adelante, reemplaza el archivo `img/foto-perfil.jpg` manteniendo el mismo nombre (en minúsculas y sin espacios), o actualiza el atributo `src` en `index.html`:
+
+```html
+<img src="img/foto-perfil.jpg" alt="Foto de perfil de Yahir Felipe Ruiz Rios" class="foto-perfil" width="144" height="144">
+```
+
+## Vista previa local
+
+- **Navegador directo**: abre `index.html` directamente en tu navegador.
+- **XAMPP**: copia esta carpeta a `C:\xampp\htdocs\hoja-vida\`, inicia Apache y abre `http://localhost/hoja-vida/`.
+- **Exportar a PDF**: presiona `Ctrl + P` en el navegador y selecciona **Guardar como PDF** (los estilos `@media print` ajustan automáticamente el diseño).
+
+## Publicación en GitHub Pages
+
+1. Sube los archivos al repositorio público [`cv_yahirfruiz`](https://github.com/yahirfruiz/cv_yahirfruiz).
+2. Entra a **Settings → Pages** en el repositorio.
+3. En **Build and deployment → Source**, elige **Deploy from a branch**, selecciona la rama `main` y la carpeta `/ (root)`, y guarda los cambios.
+4. En unos minutos el CV quedará publicado en `https://yahirfruiz.github.io/cv_yahirfruiz/`.
