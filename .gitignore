@@ -1,0 +1,3 @@
+# Informes académicos locales (no publicar en GitHub Pages)
+*.docx
+~$*.docx
